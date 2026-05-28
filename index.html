@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>වට්ටගාමිණී අභය හෙවත් වළගම්බා මහ රජතුමා</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Iskoola Pota', 'Abhaya Libre', sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #FDF5E6; /* Premium Cream */
+            color: #232323; /* Dark Charcoal */
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(0.96) translateY(20px);
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            z-index: 2;
+            pointer-events: auto;
+        }
+
+        /* Layout Styles */
+        .layout-title {
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            color: #fff;
+        }
+
+        .layout-title::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.1) 100%);
+            z-index: 1;
+        }
+
+        .title-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            margin-bottom: 60px;
+            margin-left: 40px;
+        }
+
+        .layout-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+        }
+
+        .layout-full-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 1000px;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3.2rem;
+            color: #7A0016; /* Royal Maroon */
+            margin-bottom: 25px;
+            border-bottom: 4px solid #D4AF37; /* Royal Gold */
+            padding-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .layout-title h1 {
+            color: #D4AF37;
+            border-bottom: none;
+            font-size: 4.2rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            margin-bottom: 15px;
+        }
+
+        .layout-title p {
+            font-size: 1.8rem;
+            color: #FDF5E6;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+        }
+
+        .intro-lead {
+            font-size: 1.6rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #7A0016;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            font-size: 1.45rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 35px;
+        }
+
+        li::before {
+            content: '👑';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 1.2rem;
+        }
+
+        .challenges-list li::before {
+            content: '⚠️';
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 80%;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            border: 5px solid #7A0016;
+        }
+
+        /* Invisible Navigation Click Zones */
+        .click-zone {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            height: 100%;
+            z-index: 10;
+            cursor: pointer;
+        }
+        .zone-left {
+            left: 0;
+            width: 25%; /* Left 25% to go back */
+        }
+        .zone-right {
+            right: 0;
+            width: 75%; /* Right 75% to go forward */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container" id="presentation">
+        
+        <!-- Invisible Click Controls (No Ugly Bars!) -->
+        <div class="click-zone zone-left" onclick="prevSlide(event)"></div>
+        <div class="click-zone zone-right" onclick="nextSlide(event)"></div>
+
+        <!-- SLIDE 1: TITLE -->
+        <div class="slide layout-title active" style="background-image: url('WhatsApp Image 2026-05-28 at 20.30.00.jpeg');">
+            <div class="title-content">
+                <h1>වට්ටගාමිණී අභය හෙවත් වළගම්බා මහ රජතුමා</h1>
+                <p>අනුරාධපුර යුගයේ අභියෝග හමුවේ නොසැලුණු වීර නරපතියා</p>
+                <h5>(HN-System)</h5>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: INTRODUCTION -->
+        <div class="slide layout-content">
+            <div class="text-side">
+                <h1>හැඳින්වීම</h1>
+                <p class="intro-lead">ශ්‍රී ลංකා ඉතිහාසයේ සුවිශේෂී සන්ධිස්ථානයක් සනිටුහන් කළ ශ්‍රේෂ්ඨ පාලකයෙකි.</p>
+                <ul>
+                    <li>අනුරාධපුර රාජධානියේ රජකම් කළ වීරෝදාර රජ කෙනෙකි.</li>
+                    <li>දේශීය නිදහස මෙන්ම සම්බුද්ධ ශාසනයේ චිරස්ථිතිය වෙනුවෙන් අනුපමේය සේවාවක් ඉටු කළේය.</li>
+                    <li>ද්‍රවිඩ ආක්‍රමණිකයන්ගෙන් දේශය මුදාගැනීමට වසර 14ක් මුළුල්ලේ සේනා සංවිධානය කළ නායකයෙකි.</li>
+                </ul>
+            </div>
+            <img class="slide-image" src="WhatsApp Image 2026-05-28 at 20.30.01.jpeg" alt="වළගම්බා රජතුමා">
+        </div>
+
+        <!-- SLIDE 3: LINEAGE -->
+        <div class="slide layout-full-text">
+            <h1>රාජකීය පරපුර සහ පසුබිම</h1>
+            <p class="intro-lead">ලක්දෙරණ බැබළවූ ශ්‍රේෂ්ඨ රාජකීය ලේ උරුමයකින් පැවත ආ කුමාරයෙකි.</p>
+            <ul>
+                <li><strong>පිය පාර්ශවය:</strong> අනුරාධපුරයේ පාලකයා වූ සද්ධාතිස්ස මහ රජතුමා මෙතුමාගේ පියාණන් වේ.</li>
+                <li><strong>ලොකු පියා:</strong> ලක්දිව එක්සේසත් කළ දුටුගැමුණු මහ රජතුමා මෙතුමාගේ ලොකු පියාණන් ය.</li>
+                <li><strong>මව් පාර්ශවය:</strong> රුහුණු දේශයේ කාවන්තිස්ස රජුගේ අගමෙහෙසිය වූ, ඉතිහාසයේ අතිශය ගෞරවයට පාත්‍ර වූ විහාරමහා දේවිය මෙතුමාගේ මිත්තණියයි.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 4: BROTHERS & QUEENS -->
+        <div class="slide layout-full-text">
+            <h1>සහෝදරයන් සහ බිසෝවරුන්</h1>
+            <ul>
+                <li><strong>රාජකීය සහෝදරයන්:</strong> සද්ධාතිස්ස රජුට පසුව පිළිවෙලින් රජකමට පත් වූ ථුලත්ථන, ලජ්ජිතිස්ස සහ බල්ලාටනාග (කාල්ලාටනාග) වළගම්බා රජුගේ වැඩිමහල් සහෝදරයන්ය.</li>
+                <li><strong>අගමෙහෙසියන්:</strong> මෙතුමාට ප්‍රධාන බිසෝවරුන් දෙදෙනෙක් සිටියහ.
+                    <ul>
+                        <li style="margin-left: 20px; font-size:1.3rem;"><strong>සෝමා දේවිය:</strong> රජු සහ රට වෙනුවෙන් සතුරන්ට ස්වේච්ඡාවෙන්ම හසු වූ වීර දේවියකි.</li>
+                        <li style="margin-left: 20px; font-size:1.3rem;"><strong>අනුලා දේවිය:</strong> රජුගේ අනෙක් ප්‍රධාන බිසවයි.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 5: FIRST REIGN -->
+        <div class="slide layout-content">
+            <div class="text-side">
+                <h1>පළමු වර රාජ්‍යත්වයට පත්වීම</h1>
+                <p class="intro-lead">ක්‍රි.පූ. 103 දී මුල්වරට අනුරාධපුරයේ සිහසුනට පත්වීම.</p>
+                <ul>
+                    <li>තම සහෝදරයා වූ කාල්ලාටනාග රජුව මරා දැමූ "මහරත්තක" නම් ද්‍රෝහී සෙනෙවියා පරාජය කර වළගම්බා රජු බලය අල්ලා ගත්තේය.</li>
+                    <li>නමුත් බලයට පත් වී ඉතා කෙටි කලකින්ම රට තුළ දරුණු බාහිර හා අභ්‍යන්තර ගැටලු මතු විය.</li>
+                    <li>මේ හේතුවෙන් රජුට මුල්වරට පාලනය ගෙන යාමට හැකි වූයේ <strong>මාස 5 ක වැනි කෙටි කාලයක්</strong> පමණි.</li>
+                </ul>
+            </div>
+            <img class="slide-image" src="WhatsApp Image 2026-05-28 at 20.30.01 (1).jpeg" alt="පළමු රාජ්‍ය සමය">
+        </div>
+
+        <!-- SLIDE 6: CHALLENGES OVERVIEW -->
+        <div class="slide layout-full-text">
+            <h1>රජු මුහුණ දුන් මහා අභියෝග</h1>
+            <p class="intro-lead">රාජ්‍යත්වය ලැබූ විගසම සතර දිශාවෙන්ම දරුණු ගැටලු මතු විය.</p>
+            <ul class="challenges-list">
+                <li><strong>මහරත්තක කුමන්ත්‍රණය:</strong> රජකම පැහැර ගැනීමට තැත් කළ පිරිස් පාලනය කිරීම.</li>
+                <li><strong>රුහුණේ තීය බමුණාගේ කැරැල්ල:</strong> රට අභ්‍යන්තරයෙන් මතු වූ ප්‍රබල දේශපාලන කැරැල්ලක්.</li>
+                <li><strong>සප්ත ද්‍රවිඩ ආක්‍රමණය:</strong> දකුණු ඉන්දියාවෙන් පැමිණි ප්‍රබල සතුරන් හත් දෙනෙකුගේ ආක්‍රමණය.</li>
+                <li><strong>බැමිනිටියා සාය:</strong> රටම අඩපණ කළ වසර 12ක දරුණු ස්වභාවික දුර්භික්ෂය.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 7: THE REBELLION -->
+        <div class="slide layout-full-text">
+            <h1>අභ්‍යන්තර කැරලි: තීය බමුණාගේ නැගිටීම</h1>
+            <ul>
+                <li>රුහුණු ප්‍රදේශයේ විසූ "තීය" නම් බ්‍රාහ්මණයෙක් වළගම්බා රජුගේ පාලනයට එරෙහිව ප්‍රසිද්ධියේ කැරලි ගැසුවේය.</li>
+                <li>මෙම කැරැල්ල නිසා රජුගේ මධ්‍යම පාලනය සහ හමුදා ශක්තිය බෙදී ගොස් දුර්වල වීමට පටන් ගත්තේය.</li>
+                <li>රජතුමා උපක්‍රමශීලීව තීය බමුණාට දකුණු ඉන්දීය ආක්‍රමණිකයන් සමඟ සටන් කිරීමට සලස්වා දේශපාලන වාසියක් ලබා ගැනීමට උත්සාහ කළේය.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 8: DRAVIDIAN INVASION -->
+        <div class="slide layout-full-text">
+            <h1>සප්ත ද්‍රවිඩ ආක්‍රමණය</h1>
+            <ul>
+                <li>රට අභ්‍යන්තරයේ අර්බුද පවතින අතරතුර, දකුණු ඉන්දියාවෙන් සේනාවන් රැගෙන ද්‍රවිඩ සෙන්පතියන් හත් දෙනෙක් (7) අනුරාධපුරය ආක්‍රමණය කළහ.</li>
+                <li>ඔවුන්ගෙන් දෙදෙනෙක් විශාල ධනයක් පැහැරගෙන නැවත ඉන්දියාවට ගියහ.</li>
+                <li>ඉතිරි සෙන්පතියන් පස් දෙනා (5) පිළිවෙලින් අනුරාධපුරයේ බලය අල්ලාගෙන වසර 14ක් පුරා ලංකාව පාලනය කළහ.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 9: BAMINITIYA SAYA -->
+        <div class="slide layout-full-text">
+            <h1>බැමිනිටියා සාය (මහා දුර්භික්ෂය)</h1>
+            <ul>
+                <li>දේශපාලන ව්‍යාකූලත්වය අස්සේ රට තුළ වසර 12ක් පුරා පැවති "බැමිනිටියා සාය" නම් ඉතාමත් දරුණු නියඟය ඇති විය.</li>
+                <li>වැව් අමුණු සහ කුඹුරු පාළු වී රට තුළ මහා ආහාර හිඟයක් මෙන්ම වසංගත රෝගද ව්‍යාප්ත විය.</li>
+                <li>ආහාර නොමැතිකමින් ජනතාව සහ ධර්මය රැකගත් මහා සංඝරත්නය දැඩි සේ පීඩාවට පත් වූ අතර, සසුන රැකගැනීම විශාල අභියෝගයක් විය.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 10: EXILE LIFE -->
+        <div class="slide layout-content">
+            <div class="text-side">
+                <h1>වසර 14ක සැඟවුණු ජීවිතය</h1>
+                <p class="intro-lead">සතුරන්ගෙන් බේරී රට බේරාගැනීමට මඟ සෙවීම.</p>
+                <ul>
+                    <li>සතුරු ආක්‍රමණ හමුවේ අනුරාධපුර රාජධානිය අතහැර පසුබැසීමට වළගම්බා රජුට සිදු විය.</li>
+                    <li>රජතුමා වසර 14ක් පුරා මලය රට (කඳුකර ප්‍රදේශ) සහ රෝහණ දේශයේ විවිධ ඓතිහාසික ගල්ගුහා සහ වනාන්තරවල රහසිගතව ජීවත් විය.</li>
+                    <li>මෙහිදී ප්‍රදේශවාසීන් සහ මහා සංඝරත්නය රජු ආරක්ෂා කරමින් විශාල සහයක් ලබා දුන්හ.</li>
+                </ul>
+            </div>
+            <img class="slide-image" src="WhatsApp Image 2026-05-28 at 20.30.02.jpeg" alt="සැඟවුණු ජීවිතය">
+        </div>
+
+        <!-- SLIDE 11: INSULT OF GIRI NIGANTHA -->
+        <div class="slide layout-full-text">
+            <h1>ගිරි නිගණ්ඨයාගේ අපහාසය</h1>
+            <ul>
+                <li>රජතුමා අනුරාධපුරයෙන් රහසින් පලායන අවස්ථාවේදී, එවකට එතැන සිටි "ගිරි" නම් ජෛන නිගණ්ඨයා <strong>"මහා කළු සිංහලයා පලායයි!"</strong> යනුවෙන් හඬ නඟා අපහාස කළේය.</li>
+                <li>මෙයින් දැඩි ලෙස කෝපයට පත් වළගම්බා රජු, "මා නැවත සිහසුන ලබාගත් දිනක මෙම නිගණ්ඨ ආරාමය විනාශ කර බෞද්ධ විහාරයක් සාදන්නෙමි" යි අධිෂ්ඨාන කරගත්තේය.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 12: ARMY MOBILIZATION -->
+        <div class="slide layout-full-text">
+            <h1>රහසිගත සේනා සංවිධානය</h1>
+            <ul>
+                <li>ලෙන් තුළ සැඟවී සිටි කාලය තුළ රජු නිකම් සිටියේ නැත. මහා සංඝරත්නයේ අනුශාසනා පරිදි දේශප්‍රේමී තරුණයන් එකතු කරගත්තේය.</li>
+                <li>දේශය මුදාගැනීමේ ඒකායන අරමුණින් ප්‍රබල, විනයගරුක සිංහල මහා සේනාවක් රහසින් පුහුණු කර සන්නද්ධ කරන ลදී.</li>
+                <li>මෙම සේනා සංවිධානය සඳහා ප්‍රාදේශීය නායකයන් කිහිපදෙනෙකුද රජුට පක්ෂපාතීව උදව් කළහ.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 13: SECOND REIGN -->
+        <div class="slide layout-full-text">
+            <h1>දේශය මුදාගැනීම සහ දෙවන වර රජවීම</h1>
+            <ul>
+                <li>සියලු සේනාවන් පෙරදැරි කරගෙන ක්‍රි.පූ. 89 දී රජතුමා අනුරාධපුරය දෙසට මහා සටනක් දියත් කළේය.</li>
+                <li>එවකට අනුරාධපුරය පාලනය කළ 'දාඨික' නම් අවසන් ද්‍රවිඩ රජුව සටනින් පරාජය කර, වසර 14කට පසු නැවතත් ලක්දෙරණේ අභිෂේක ලැබීය.</li>
+                <li>ඉන්පසු ක්‍රි.පූ. 77 දක්වා තවත් වසර 12ක් රට සශ්‍රීක කරමින් සාමකාමීව පාලනය ගෙන ගියේය.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 14: ABHAYAGIRI MONASTERY -->
+        <div class="slide layout-content">
+            <div class="text-side">
+                <h1>අභයගිරි මහා විහාරය ඉදිකිරීම</h1>
+                <p class="intro-lead">ප්‍රතිඥාව ඉටුකිරීම සහ කෘතගුණ සැලකීම.</p>
+                <ul>
+                    <li>නැවත රජ වූ වළගම්බා රජු, තමාට අපහාස කළ ගිරි නිගණ්ඨයාගේ ආරාමය සම්පූර්ණයෙන්ම බිඳ දමා විනාශ කළේය.</li>
+                    <li>එම ස්ථානයේ <strong>"අභයගිරි මහා විහාරය"</strong> සහ අඩි 400කට වඩා උස් වූ මහා ස්තූපය ඉදිකරවන ලදී.</li>
+                    <li>දුෂ්කර කාලයේදී තමන්ව ආරක්ෂා කළ "කුප්පික්කල මහා තිස්ස" හිමියන්ට කෘතගුණ සැලකීමක් ලෙස මෙම විහාරය පූජා කරන ලදී.</li>
+                </ul>
+            </div>
+            <img class="slide-image" src="abhayagiri.jpg" alt="අභයගිරි මහා ස්තූපය">
+        </div>
+
+        <!-- SLIDE 15: ROCK TEMPLES -->
+        <div class="slide layout-content">
+            <div class="text-side">
+                <h1>ලෙන් විහාර කලාවේ ස්වර්ණමය යුගය</h1>
+                <ul>
+                    <li>වළගම්බා රජතුමා තමන් සැඟවී සිටි ලංකාව පුරා විසිරුණු ගල්ගුහා රාශියක්, සතුරන් පලවා හැරීමෙන් පසු මනරම් බෞද්ධ විහාර බවට පත් කළේය.</li>
+                    <li>මින් ප්‍රධානතම නිර්මාණය වන්නේ ලෝක ප්‍රසිද්ධ <strong>"දඹුල්ල රන්ගිරි ලෙන් විහාරයයි"</strong>.</li>
+                    <li>මීට අමතරව රට පුරා වෙහෙර විහාර රාශියක් කරවමින් බුදු සසුන බැබළවීමට කටයුතු කළේය.</li>
+                </ul>
+            </div>
+            <img class="slide-image" src="dambulla.jpg" alt="දඹුල්ල ලෙන් විහාරය">
+        </div>
+
+        <!-- SLIDE 16: WRITING TRIPITAKA -->
+        <div class="slide layout-content">
+            <div class="text-side">
+                <h1>ත්‍රිපිටකය ග්‍රන්ථාරූඪ කිරීම</h1>
+                <p class="intro-lead">හෙළ බුදු සසුන් ඉතිහාසයේ සිදු වූ ශ්‍රේෂ්ඨතම මහා ක්‍රියාවලිය.</p>
+                <ul>
+                    <li>යුද්ධ සහ දුර්භික්ෂ නිසා මහා සංඝරත්නය අපවත් වීමෙන්, මින් පෙර කටපාඩමින් රැකගෙන ආ බුද්ධ ධර්මය වැනසී යාමේ අවදානමක් මතු විය.</li>
+                    <li>මෙයට විසඳුමක් ලෙස වළගම්බා රජුගේ රාජ්‍ය අනුග්‍රහය ඇතිව, මාතලේ <strong>ආලෝක විහාරයේදී (අලුවිහාරය)</strong> රහතන් වහන්සේලා එක් රැස් වූහ.</li>
+                    <li>එහිදී ප්‍රථම වතාවට සම්බුද්ධ ධර්මය <strong>පුස්කොළ පොත්වල ලේඛනගත කර</strong> අනාගත පරපුර උදෙසා සුරක්ෂිත කරන ලදී.</li>
+                </ul>
+            </div>
+            <img class="slide-image" src="aluvihara.jpg" alt="මාතලේ අලුවිහාරය">
+        </div>
+
+        <!-- SLIDE 17: CONCLUSION -->
+        <div class="slide layout-full-text" style="text-align: center; justify-content: center; align-items: center;">
+            <h1 style="border:none; font-size: 4rem; margin-bottom: 20px;">ස්තූතියි!</h1>
+            <p class="intro-lead" style="max-width: 800px; text-align:center;">ක්‍රි.පූ. 77 දී වට්ටගාමිණී අභය හෙවත් වළගම්බා රජතුමා අපවත් වූ අතර, ඉන්පසු මහාචූලි මහාතිස්ස රජු බලයට පත් විය. එතුමා දේශයට සහ ආගමට කළ සේවය සදා අමරණීයයි.</p>
+            <h5>(feat.HN-System)</h5>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function nextSlide(e) {
+            if(e) e.stopPropagation();
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide(e) {
+            if(e) e.stopPropagation();
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Touch Swipe Navigation for Mobile/Tablets
+        let touchstartX = 0;
+        let touchendX = 0;
+        const slider = document.getElementById('presentation');
+
+        slider.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        slider.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, {passive: true});
+
+        function handleGesture() {
+            if (touchendX < touchstartX - 50) {
+                nextSlide(); // Swiped Left -> Next Slide
+            }
+            if (touchendX > touchstartX + 50) {
+                prevSlide(); // Swiped Right -> Prev Slide
+            }
+        }
+    </script>
+</body>
+</html>
